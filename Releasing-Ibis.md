@@ -25,6 +25,7 @@ The `twine` upload takes action immediately and users can now `pip install` the 
       curl -SLqs https://github.com/ibis-project/ibis/archive/$NEXT_VERSION.tar.gz | sha256sum | cut -f1 -d' '
       ```
 1. Set the build number to `0`.
+1. If any new hard dependencies have been added, add those to the requirements in the recipe.
 1. Run `conda smithy rerender`. Follow the instructions provided, if any.
 1. Make a pull request to `https://github.com/conda-forge/ibis-framework-feedstock`.
 

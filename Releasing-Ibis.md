@@ -14,11 +14,13 @@ Ibis is released in two places:
    1. This uploads packages to PyPI. **This step cannot be undone**.
 
 # Conda Forge Release
-1. Install `conda-smithy`
-1. Run `git clone https://github.com/conda-forge/ibis-framework-feedstock`
-1. Update `recipe/meta.yaml` with the `sha256` of the release
-   1. You can get the SHA256 using:
+1. Install `conda-smithy`.
+1. Run `git clone https://github.com/conda-forge/ibis-framework-feedstock`.
+1. `cd` into the clone.
+1. Update `recipe/meta.yaml` with the `sha256` of the release.
+   1. You can compute the new `sha256` using:
       ```shell
       curl -SLqs https://github.com/ibis-project/ibis/archive/$NEXT_VERSION.tar.gz | sha256sum | cut -f1 -d' '
       ```
-1. Make a pull request to `https://github.com/conda-forge/ibis-framework-feedstock`
+1. Run `conda smithy rerender`. Follow the instructions provided, if any.
+1. Make a pull request to `https://github.com/conda-forge/ibis-framework-feedstock`.

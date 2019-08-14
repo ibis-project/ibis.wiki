@@ -22,5 +22,6 @@ Ibis is released in two places:
       ```shell
       curl -SLqs https://github.com/ibis-project/ibis/archive/$NEXT_VERSION.tar.gz | sha256sum | cut -f1 -d' '
       ```
+1. Set the build number to `0`.
 1. Run `conda smithy rerender`. Follow the instructions provided, if any.
 1. Make a pull request to `https://github.com/conda-forge/ibis-framework-feedstock`.

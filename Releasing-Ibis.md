@@ -1,0 +1,24 @@
+Ibis is release in two different places:
+- [PyPI](https://pypi.org/) (the **PY**thon **P**ackage **I**ndex), to enable `pip install ibis-framework`
+- [Conda Forge](https://conda-forge.org/) to enable `conda install ibis-framework`
+
+# Tag a Commit and Push
+1. `git tag $NEXT_VERSION`; `$NEXT_VERSION` should be replaced with the next semantic version
+1. `git push --tags upstream master`; `upstream` should point to `https://github.com/ibis-project/ibis`
+
+# PyPI Release
+1. Install `twine` and `wheel`
+1. Inside of an `ibis` clone, run `python setup.py sdist bdist_wheel`.
+   1. This creates a source distribution as well as a wheel inside of `$PWD/dist`.
+1. Run `twine upload dist/*`
+   1. This uploads packages to PyPI. **This step cannot be undone**.
+
+# Conda Forge Release
+1. Install `conda-smithy`
+1. Run `git clone https://github.com/conda-forge/ibis-framework-feedstock`
+1. Update `recipe/meta.yaml` with the `sha256` of the release
+   1. You can get the SHA256 using:
+      ```shell
+      curl -SLqs https://github.com/ibis-project/ibis/archive/$NEXT_VERSION.tar.gz | sha256sum | cut -f1 -d' '
+      ```
+1. Make a pull request to `https://github.com/conda-forge/ibis-framework-feedstock`

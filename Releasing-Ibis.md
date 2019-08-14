@@ -3,6 +3,7 @@ Ibis is released in two places:
 - [Conda Forge](https://conda-forge.org/), to enable `conda install ibis-framework`
 
 # Tag a Commit and Push
+1. Generate release notes using `dev/genrelease.py $NEXT_VERSION` and add the output to `docs/source/release.rst` **immediately above the current release's `:release:`** line.
 1. `git tag $NEXT_VERSION`; `$NEXT_VERSION` should be replaced with the next semantic version
 1. `git push --tags upstream master`; `upstream` should point to `https://github.com/ibis-project/ibis`
 

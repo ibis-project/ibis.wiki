@@ -1,6 +1,6 @@
 Ibis is released in two places:
 - [PyPI](https://pypi.org/) (the **PY**thon **P**ackage **I**ndex), to enable `pip install ibis-framework`
-- [Conda Forge](https://conda-forge.org/) to enable `conda install ibis-framework`
+- [Conda Forge](https://conda-forge.org/), to enable `conda install ibis-framework`
 
 # Tag a Commit and Push
 1. `git tag $NEXT_VERSION`; `$NEXT_VERSION` should be replaced with the next semantic version

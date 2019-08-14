@@ -13,6 +13,8 @@ Ibis is released in two places:
 1. Run `twine upload dist/*`
    1. This uploads packages to PyPI. **This step cannot be undone**.
 
+The `twine` upload takes action immediately and users can now `pip install` the latest version of ibis.
+
 # Conda Forge Release
 1. Install `conda-smithy`.
 1. Run `git clone https://github.com/conda-forge/ibis-framework-feedstock`.
@@ -25,3 +27,5 @@ Ibis is released in two places:
 1. Set the build number to `0`.
 1. Run `conda smithy rerender`. Follow the instructions provided, if any.
 1. Make a pull request to `https://github.com/conda-forge/ibis-framework-feedstock`.
+
+Conda packages should be installable shortly after the pull request is merged.

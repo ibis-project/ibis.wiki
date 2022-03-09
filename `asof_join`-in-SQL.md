@@ -2,7 +2,7 @@
 
 `asof_join` is useful for joining a left table against a right time with a lower bound on a shared timestamp column between the two.
 
-# How
+# How?
 
 Adapted from https://stackoverflow.com/a/4070718
 

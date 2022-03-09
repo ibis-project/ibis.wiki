@@ -6,7 +6,7 @@
 
 Adapted from https://stackoverflow.com/a/4070718
 
-Thanks @jayceslesar for working this out in #3295
+Thanks [@jayceslesar](https://github.com/jayceslesar) for working this out in [#3295](https://github.com/ibis-project/ibis/issues/3295).
 
 ```python
 import ibis

@@ -11,19 +11,38 @@ Thanks [@jayceslesar](https://github.com/jayceslesar) for working this out in [#
 ```python
 import ibis
 
-# signal1 and signal2 are the left and right tables
-
-following = (1, None)
-win = ibis.range_window(following=following, order_by="timestamp_received")
-class_ = signal2.mutate(
-    timeend=signal2.timestamp_received.min().over(win)
+signal1 = ibis.table(
+    schema=dict(
+        value="float64",
+        timestamp_received="timestamp",
+        field="string",
+    ),
+    name="signal1",
 )
+signal2 = ibis.table(
+    schema=dict(
+        value="float64",
+        timestamp_received="timestamp",
+    ),
+    name="signal2",
+)
+
+win = ibis.range_window(following=(1, None), order_by="timestamp_received")
+class_ = signal2.mutate(timeend=signal2.timestamp_received.min().over(win))
 
 res = signal1.left_join(
     class_,
     [
         signal1.timestamp_received >= class_.timestamp_received,
-        (signal1.timestamp_received < class_.timeend) | class_.timeend.isnull(),
+        (signal1.timestamp_received < class_.timeend)
+        | class_.timeend.isnull(),
     ],
-).select([signal1.value, signal1.field, signal1.timestamp_received, signal2.value])
+).select(
+    [
+        signal1.value,
+        signal1.field,
+        signal1.timestamp_received,
+        signal2.value,
+    ]
+)
 ```
